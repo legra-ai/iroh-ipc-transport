@@ -7,10 +7,9 @@ updates:
   - package-ecosystem: "cargo"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "sunday"
-      time: "22:00"
-      timezone: "Etc/UTC"
+      interval: cron
+      cronjob: "55 7 * * *"
+      timezone: Etc/UTC
     # Group all dependency updates into a single PR
     groups:
       all-dependencies:
@@ -45,10 +44,9 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "sunday"
-      time: "22:00"
-      timezone: "Etc/UTC"
+      interval: cron
+      cronjob: "55 7 * * *"
+      timezone: Etc/UTC
     groups:
       github-actions:
         patterns:
