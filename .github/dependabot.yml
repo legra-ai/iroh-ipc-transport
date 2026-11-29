@@ -1,5 +1,5 @@
 # Dependabot configuration for automated dependency updates
-# Updates are grouped and scheduled weekly (Sunday 10 PM UTC)
+# Updates are grouped and checked every calendar day, including weekends
 # See: https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
 
 version: 2
@@ -40,7 +40,7 @@ updates:
       prefix-development: "build"
       include: "scope"
 
-  # Also check for GitHub Actions updates weekly
+  # Also check GitHub Actions every calendar day, including weekends
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
