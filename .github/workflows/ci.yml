@@ -11,7 +11,7 @@ permissions:
   actions: read
 jobs:
   ci:
-    uses: legra-ai/github-actions/.github/workflows/cargo-maintenance.yml@5e41b92e70d9398dd2bda441f5017ffe35824b5e
+    uses: legra-ai/github-actions/.github/workflows/cargo-maintenance.yml@730dcab11d448cf4382e39794e36b4e5bdf32597
     with:
       breaking-change-bump: minor
       crate-name: iroh-ipc-transport
