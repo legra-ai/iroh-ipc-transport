@@ -1,0 +1,34 @@
+name: GraphArch documentation
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publication-contract:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check the shared Pages caller
+        run: python3 scripts/test_grapharch_pages.py
+
+  documentation:
+    needs: publication-contract
+    uses: EKGF/grapharch/.github/workflows/publish-repository-pages.yml@2c8a4e676ff859a9de82997d8ada928162ec3b63
+    with:
+      source: "."
+      deploy: true
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
