@@ -41,6 +41,10 @@ def violations(text):
     errors = []
     if values(block(text, "permissions")) != {"contents": "read"}:
         errors.append("workflow permissions must be read-only")
+    if not re.search(r"(?m)^  schedule:\n    - cron:", text):
+        errors.append("documentation must regenerate on schedule")
+    if "  workflow_dispatch:" not in text:
+        errors.append("documentation must allow manual regeneration")
     jobs = block(text, "jobs")
     job_match = re.search(r"(?m)^( +)documentation:[ \t]*$", jobs)
     if job_match is None:
