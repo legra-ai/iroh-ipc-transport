@@ -47,8 +47,8 @@ def violations(text):
         return errors + ["missing shared documentation job"]
     indent = len(job_match.group(1))
     documentation = block(jobs, "documentation", indent)
-    if not re.search(rf"(?m)^\s+uses:[ \t]*{re.escape(PUBLISHER)}@[0-9a-f]{{40}}(?:[ \t]+#[^\n]*)?[ \t]*$", documentation):
-        errors.append("documentation must use the pinned shared publisher")
+    if not re.search(rf"(?m)^\s+uses:[ \t]*{re.escape(PUBLISHER)}@latest(?:[ \t]+#[^\n]*)?[ \t]*$", documentation):
+        errors.append("documentation must use the shared publisher at @latest")
     if not re.search(r"(?m)^\s+needs:[ \t]*(publication-contract|\[publication-contract\])[ \t]*$", documentation):
         errors.append("documentation must depend on the caller contract")
     if not re.search(r"(?m)^\s+deploy:[ \t]*true[ \t]*$", documentation):
@@ -80,21 +80,12 @@ class PublicationContract(unittest.TestCase):
     def test_build_only_caller_is_rejected(self):
         self.assertTrue(violations(self.workflow.replace("deploy: true", "deploy: false")))
 
-    def test_unpinned_caller_is_rejected(self):
-        self.assertTrue(violations(re.sub(re.escape(PUBLISHER) + r"@[0-9a-f]{40}", PUBLISHER + "@main", self.workflow)))
-
-    def test_future_immutable_publisher_pin_is_accepted(self):
-        canonical = PUBLISHER.split("@", 1)[0]
-        changed = re.sub(re.escape(canonical) + r"@[0-9a-f]{40}", canonical + "@" + "a" * 40, self.workflow)
-        self.assertEqual(violations(changed), [])
-
-    def test_future_immutable_pin_with_version_comment_is_accepted(self):
-        changed = re.sub(re.escape(PUBLISHER) + r"@[0-9a-f]{40}", PUBLISHER + "@" + "a" * 40 + " # v999.0.0", self.workflow)
-        self.assertEqual(violations(changed), [])
-
-    def test_oversized_publisher_hash_is_rejected(self):
-        changed = re.sub(re.escape(PUBLISHER) + r"@[0-9a-f]{40}", PUBLISHER + "@" + "a" * 41, self.workflow)
-        self.assertTrue(violations(changed))
+    def test_other_publisher_references_are_rejected(self):
+        for reference in ("main", "v0.2.52", "a" * 40):
+            with self.subTest(reference=reference):
+                changed = self.workflow.replace(PUBLISHER + "@latest", PUBLISHER + "@" + reference)
+                self.assertNotEqual(changed, self.workflow)
+                self.assertTrue(violations(changed))
 
     def test_global_write_permissions_are_rejected(self):
         self.assertTrue(violations(self.workflow.replace("contents: read", "contents: write", 1)))
