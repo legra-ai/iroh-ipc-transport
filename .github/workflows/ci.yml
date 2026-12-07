@@ -11,7 +11,7 @@ permissions:
   actions: read
 jobs:
   ci:
-    uses: legra-ai/github-actions/.github/workflows/cargo-maintenance.yml@54c160ad812a55c265b184d4cf0a04b9c224953b
+    uses: legra-ai/github-actions/.github/workflows/cargo-maintenance.yml@c6e9b6fd91f24484f2b0fbb7f6b9ae6fb8b3dea8
     with:
       release-bump: patch
       breaking-change-bump: minor
