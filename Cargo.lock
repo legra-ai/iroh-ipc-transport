@@ -2251,9 +2251,9 @@ dependencies = [
 
 [[package]]
 name = "rhusky"
-version = "2.0.17"
+version = "2.0.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ee645a272d921aecc7795ac5522ceab65badc50b64da83f11f8cb3b2f5ab1fa8"
+checksum = "7ed4f57e759a66347f0eb00bfbe7c51004f1f131baff010e60f0af7f34e4b552"
 dependencies = [
  "async-fs-io",
  "tokio",
@@ -2932,9 +2932,9 @@ dependencies = [
 
 [[package]]
 name = "tokio-websockets"
-version = "0.13.3"
+version = "0.13.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d52efb639344a7c6adb8e62c6f3d2c19c001ff1b79a5041ba1c6ed42e19c6aa5"
+checksum = "9c0b2bf81da5942ea4a3754b29770ad29a37c37b87de363977814d1c8773cee8"
 dependencies = [
  "base64 0.22.1",
  "bytes",
