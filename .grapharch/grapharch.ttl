@@ -1,0 +1,5 @@
+@prefix artgov: <https://ekgf.org/ontology/artifact-governance#> .
+
+# Module "HTTP and networking", described in https://github.com/legra-ai/.github/blob/main/.grapharch/families.ttl
+<https://github.com/legra-ai/iroh-ipc-transport> a artgov:Repository ;
+    artgov:inModule <urn:uuid:3964fa17-64a6-4f8a-a22c-c66c87744779> .
